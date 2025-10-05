@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="FOOD PANDA" content="width=device-width, initial-scale=1.0" />
+    <title>Foodpanda – New Restaurants</title>
+    <style>
+      /* ===== GENERAL ===== */
+      /* ===== SIDEBAR SCROLLBAR ===== */
+.sidebar {
+  height: 80vh;              /* Fixed height for sidebar */
+  overflow-y: auto;          /* Enables vertical scroll */
+  scrollbar-width: thin;     /* For Firefox */
+  scrollbar-color: #ff2b85 #f2f2f2; /* Thumb and track color */
+}
+
+/* Custom Scrollbar for Chrome, Edge, Safari */
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background-color: #ff2b85;
+  border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background-color: #f2f2f2;
+}
+
+      body {
+        margin: 0;
+        font-family: "Poppins", Arial, sans-serif;
+        background-color: #fff;
+        color: #333;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      /* ===== TOP PINK BAR ===== */
+      .topbar {
+        background-color: #ff2b85;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 10px 30px;
+      }
+      .topbar button {
+        background-color: #ff2b85;
+        color: white;
+        border: 1px solid white;
+        padding: 10px 18px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .topbar button:hover {
+        background-color: white;
+        color: #ff2b85;
+      }
+
+      /* ===== HEADER ===== */
+      .header {
+        background-color: #fff;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+      }
+      .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo-section img {
+        height: 35px;
+      }
+      .location {
+        font-size: 14px;
+        color: #555;
+        margin-left: 10px;
+      }
+
+      .right-section {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .login-btn {
+        border: 1px solid #ff2b85;
+        background-color: white;
+        color: #ff2b85;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .signup-btn {
+        background-color: #ff2b85;
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .lang,
+      .cart {
+        font-size: 20px;
+        cursor: pointer;
+      }
+
+      /* ===== NAV ===== */
+      .nav {
+        display: flex;
+        align-items: center;
+        padding: 12px 60px;
+        gap: 40px;
+        border-top: 1px solid #eee;
+      }
+      .nav a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        color: #333;
+      }
+      .nav a.active {
+        color: #ff2b85;
+      }
+      .nav img {
+        width: 22px;
+        height: 22px;
+      }
+
+      /* ===== SEARCH ===== */
+      .search-section {
+        text-align: center;
+        padding: 30px;
+      }
+      .search-section input {
+        width: 50%;
+        padding: 12px 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+      }
+
+      /* ===== MAIN ===== */
+      .main {
+        display: flex;
+        gap: 30px;
+        padding: 30px 50px;
+      }
+
+      /* ===== SIDEBAR ===== */
+      .sidebar {
+        width: 250px;
+        border-right: 1px solid #eee;
+        padding-right: 20px;
+      }
+      .sidebar h3 {
+        font-size: 18px;
+        margin-bottom: 15px;
+      }
+      .sidebar label {
+        display: block;
+        margin: 8px 0;
+        font-size: 15px;
+      }
+      .filter-btn {
+        display: inline-block;
+        border: 1px solid #ccc;
+        border-radius: 20px;
+        padding: 6px 14px;
+        margin: 4px 5px 0 0;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .filter-btn:hover {
+        background-color: #ff2b85;
+        color: white;
+        border-color: #ff2b85;
+      }
+
+      /* ===== CONTENT ===== */
+      .content {
+        flex: 1;
+      }
+      .section-title {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+
+      /* ===== RESTAURANT GRID ===== */
+      .restaurant-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+      }
+      .restaurant-card {
+        width: 260px;
+        border-radius: 10px;
+        overflow: hidden;
+        background-color: #fff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+      }
+      .restaurant-card:hover {
+        transform: scale(1.03);
+      }
+      .restaurant-card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+      }
+      .card-info {
+        padding: 10px 15px;
+      }
+      .card-info h4 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .card-info p {
+        margin: 5px 0;
+        color: #777;
+        font-size: 14px;
+      }
+      .offer {
+        background-color: #ff2b85;
+        color: white;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 4px 8px;
+        border-radius: 4px;
+        display: inline-block;
+        margin-top: 5px;
+      }
+
+      /* ===== DAILY DEALS ===== */
+      .daily-deals {
+        margin-top: 50px;
+      }
+      .daily-deals h2 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+      .deal-cards {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .deal-card {
+        position: relative;
+        width: 260px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+      }
+      .deal-card:hover {
+        transform: scale(1.03);
+      }
+      .deal-card img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+      }
+      .deal-info {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        background-color: rgba(255, 43, 133, 0.9);
+        color: white;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 5px;
+      }
+
+      /* ===== HOMECHEFS ===== */
+      .homechefs {
+        margin-top: 50px;
+      }
+      .homechefs h2 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 20px;
+      }
+      .homechef-cards {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .homechef-card {
+        width: 260px;
+        height: 160px;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        transition: 0.3s;
+      }
+      .homechef-card:hover {
+        transform: scale(1.03);
+      }
+      .homechef-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* ===== FOOTER SECTION ===== */
+      .footer-section {
+        background-color: #f8f8f8;
+        padding: 50px 80px;
+        border-top: 1px solid #ddd;
+        margin-top: 60px;
+      }
+
+      .footer-columns {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .footer-col h3 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 6px;
+      }
+
+      .footer-col p {
+        font-size: 15px;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      .footer-col a {
+        color: #222;
+        text-decoration: underline;
+      }
+
+      .footer-col a:hover {
+        color: #ff2b85;
+      }
+
+      .footer-links {
+        text-align: center;
+        font-size: 15px;
+        color: #555;
+        border-top: 1px solid #ddd;
+        padding-top: 15px;
+      }
+
+      .footer-links a {
+        color: #333;
+        text-decoration: none;
+        margin: 0 4px;
+      }
+
+      .footer-links a:hover {
+        color: #ff2b85;
+      }
+      /* ===== BOTTOM FOOTER ===== */
+      .footer-bottom {
+        background-color: #f9f9f9;
+        border-top: 1px solid #ddd;
+        padding: 40px 80px;
+        font-family: "Poppins", Arial, sans-serif;
+      }
+
+      .footer-bottom-inner {
+        display: flex;
+        justify-content: flex-start;
+        align-items: flex-start;
+        gap: 60px;
+      }
+
+      .footer-logo {
+        font-weight: 600;
+        color: #333;
+        font-size: 16px;
+      }
+
+      .footer-link-columns {
+        display: flex;
+        gap: 80px;
+        flex-wrap: wrap;
+      }
+
+      .footer-link-col {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 220px;
+      }
+
+      .footer-link-col a {
+        color: #222;
+        text-decoration: underline;
+        font-size: 15px;
+        transition: color 0.2s;
+      }
+
+      .footer-link-col a:hover {
+        color: #ff2b85;
+      }
+
+      @media (max-width: 768px) {
+        .footer-bottom {
+          padding: 30px 20px;
+        }
+        .footer-bottom-inner {
+          flex-direction: column;
+        }
+        .footer-link-columns {
+          flex-direction: column;
+          gap: 30px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Top Pink Bar -->
+    <div class="topbar">
+      <button>SIGN UP TO BE A RESTAURANT PARTNER</button>
+      <button>SIGN UP FOR A BUSINESS ACCOUNT</button>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo-section">
+          <img
+            src="picture/logos.png"
+            alt="Foodpanda logo"
+          />
+          <span style="font-weight: 700; font-size: 20px">foodpanda</span>
+          <span class="location">📍 Service Road W, Islamabad</span>
+        </div>
+        <div class="right-section">
+          <button class="login-btn">Log in</button>
+          <button class="signup-btn">Sign up for free delivery</button>
+          <span class="lang">🌐 EN ⌄</span>
+          <span class="cart">🛒</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#" class="active"
+          ><img
+            src="https://cdn-icons-png.flaticon.com/512/3523/3523063.png"
+          />Delivery</a
+        >
+        <a href="#"
+          ><img
+            src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png"
+          />Pick-up</a
+        >
+        <a href="#"
+          ><img
+            src="https://cdn-icons-png.flaticon.com/512/891/891462.png"
+          />Shops</a
+        >
+        <a href="#"
+          ><img
+            src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png"
+          />Caterers</a
+        >
+      </nav>
+    </header>
+
+    <!-- Search -->
+    <div class="search-section">
+      <input
+        type="text"
+        placeholder="Search for restaurants, cuisines, or dishes..."
+      />
+    </div>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <h3>Filters</h3>
+        <strong>Sort by</strong>
+        <label><input type="radio" name="sort" checked /> Relevance</label>
+        <label><input type="radio" name="sort" /> Fastest delivery</label>
+        <label><input type="radio" name="sort" /> Distance</label>
+        <label><input type="radio" name="sort" /> Top rated</label>
+
+        <div style="margin-top: 20px">
+          <strong>Quick filters</strong><br />
+          <span class="filter-btn">Ratings 4+</span>
+          <span class="filter-btn">Super restaurant</span>
+        </div>
+
+        <div style="margin-top: 20px">
+          <strong>Offers</strong><br />
+          <label><input type="checkbox" /> Free delivery</label>
+          <label><input type="checkbox" /> Accept voucher</label>
+          <label><input type="checkbox" /> Deals</label>
+        </div>
+        <div style="margin-top: 20px">
+          <strong>cuisines</strong><br />
+          <div class="search-section">
+            <input
+              type="text"
+              placeholder="Search for restaurants, cuisines, or dishes..."
+            />
+          </div>
+          <label><input type="checkbox" /> american</label>
+          <label><input type="checkbox" />bbq </label>
+          <label><input type="checkbox" /> chinese</label>
+          <label><input type="checkbox" />biryani </label>
+          <label><input type="checkbox" /> broast</label>
+          <label><input type="checkbox" />burger </label>
+          <label><input type="checkbox" />desserts </label>
+          <label><input type="checkbox" />fast food </label>
+          <label><input type="checkbox" />haleem </label>
+          <label><input type="checkbox" />halwa puri </label>
+          <label><input type="checkbox" />healthy food </label>
+          <label><input type="checkbox" />ice cream </label>
+          <label><input type="checkbox" />japanese </label>
+          <label><input type="checkbox" />karahi </label>
+          <label><input type="checkbox" />nihari </label>
+          <label><input type="checkbox" />pakistani </label>
+          <label><input type="checkbox" />paratha </label>
+          <label><input type="checkbox" />pasta </label>
+          <label><input type="checkbox" />pizza </label>
+          <label><input type="checkbox" />pulao </label>
+          <label><input type="checkbox" />qeema </label>
+          <label><input type="checkbox" />samosa </label>
+          <label><input type="checkbox" />sandwish </label>
+          <label><input type="checkbox" />savouries </label>
+          <label><input type="checkbox" />sea food </label>
+          <label><input type="checkbox" />shakes </label>
+          <label><input type="checkbox" />shawarma </label>
+          <label><input type="checkbox" />steak </label>
+          <label><input type="checkbox" />tea </label>
+          <label><input type="checkbox" />coffee </label>
+          <label><input type="checkbox" />thai </label>
+          <label><input type="checkbox" />vegetarian </label>
+          <label><input type="checkbox" />western </label>
+        </div>
+      </aside>
+
+      <!-- Content -->
+      <section class="content">
+        <h2 class="section-title">New on foodpanda</h2>
+        <div class="restaurant-grid">
+          <div class="restaurant-card">
+            <img src="picture/1.jpg" alt="chowmein" />
+            <div class="card-info">
+              <h4>chinese</h4>
+              <p>Fast Food • 25–35 min</p>
+              <span class="offer">Up to 30% off</span>
+            </div>
+          </div>
+          <div class="restaurant-card">
+            <img src="picture/2.jpg" alt="biryani" />
+            <div class="card-info">
+              <h4>student biryani</h4>
+              <p>fast food • 30–40 min</p>
+              <span class="offer">Deal for Rs. 349</span>
+            </div>
+          </div>
+          <div class="restaurant-card">
+            <img src="picture/3.jpg" alt="nihari" />
+            <div class="card-info">
+              <h4>nihari</h4>
+              <p>pakistani • 20–30 min</p>
+              <span class="offer">Up to 25% off</span>
+            </div>
+          </div>
+          <div class="restaurant-card">
+            <img src="picture/4.jpg" alt="qeema" />
+            <div class="card-info">
+              <h4>qeema</h4>
+              <p>desi • 40–50 min</p>
+              <span class="offer">RS 400</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Deals -->
+        <div class="daily-deals">
+          <h2>Your daily deals</h2>
+          <div class="deal-cards">
+            <div class="deal-card">
+              <img src="picture/5.jpg" />
+              <div class="card-info">
+                <h4>chocolate brownie</h4>
+                <p>desert• 40–50 min</p>
+                <span class="offer">DALIY Deals</span>
+              </div>
+            </div>
+            <div class="deal-card">
+              <img src="picture/6.jpg" />
+              <h4>shakes</h4>
+              <p>desert• 10 –15min</p>
+                <span class="offer">BEST DISH</span>
+            </div>
+            <div class="deal-card">
+              <img src="picture/7.jpg" />
+              <div class="deal-info">Deal for Rs.999</div>
+              <h4>ice cream</h4>
+               <p>desert• 10 –15min</p>
+              </div>
+          </div>
+        </div>
+ <!-- Daily Deals -->
+        <div class="daily-deals">
+          <h2>Your daily deals</h2>
+          <div class="deal-cards">
+            <div class="deal-card">
+              <img src="picture/8.jpg" />
+              <div class="card-info">
+                <h4>bqq</h4>
+                <p>main course• 40–50 min</p>
+                <span class="offer">rs 340</span>
+              </div>
+            </div>
+            <div class="deal-card">
+              <img src="picture/9.jpg" />
+              <h4>halwa puri</h4>
+              <p>nashta• 20 –35min</p>
+                <span class="offer">nashta</span>
+            </div>
+            <div class="deal-card">
+              <img src="picture/10.jpg" />
+              <div class="deal-info">Deal for Rs.999</div>
+              <h4>haleem</h4>
+               <p>fast food• 20 –40min</p>
+              </div>
+          </div>
+        </div>
+        
+        <!-- Daily Deals -->
+        <div class="daily-deals">
+          <h2>Your daily deals</h2>
+          <div class="deal-cards">
+            <div class="deal-card">
+              <img
+                src="picture/11.jpg"
+              />
+              <h4>paluoo</h4>
+              <div class="deal-info">Up to 30% off</div>
+            </div>
+            <div class="deal-card">
+              <img
+                src="picture/12.jpg"
+              />
+              <div class="deal-info">Deal for Rs.349</div>
+            </div>
+            <div class="deal-card">
+              <img
+                src="picture/13.jpg"
+              />
+              <div class="deal-info">Deal for Rs.599</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Deals -->
+        <div class="daily-deals">
+          <h2>Your daily deals</h2>
+          <div class="deal-cards">
+            <div class="deal-card">
+              <img src="picture/17.jpg" />
+              <div class="card-info">
+                <h4>chocolate cookies</h4>
+                <p>desert• 40–50 min</p>
+                <span class="offer">DALIY Deals</span>
+              </div>
+            </div>
+            <div class="deal-card">
+              <img src="picture/18.jpg" />
+              <h4>friend broast</h4>
+              <p>fast food• 10 –15min</p>
+                <span class="offer">BEST DISH</span>
+            </div>
+            <div class="deal-card">
+              <img src="picture/20.jpg" />
+              <div class="deal-info">Deal for Rs.999</div>
+              <h4>kababjee friend chicken</h4>
+               <p>friend chicken• 10 –15min</p>
+              </div>
+          </div>
+        </div>
+          <!-- Content -->
+      <section class="content">
+        <h2 class="section-title">New on foodpanda</h2>
+        <div class="restaurant-grid">
+          <div class="restaurant-card">
+            <img src="picture/21.jpg" alt="donut" />
+            <div class="card-info">
+              <h4>donut chocolate</h4>
+              <p>desserts • 25–35 min</p>
+              <span class="offer">Up to 40% off</span>
+            </div>
+          </div>
+          <div class="restaurant-card">
+            <img src="picture/22.jpg" alt="rolls" />
+            <div class="card-info">
+              <h4>rolls</h4>
+              <p>fast food • 30–40 min</p>
+              <span class="offer">Deal for Rs. 310</span>
+            </div>
+          </div>
+          <div class="restaurant-card">
+            <img src="picture/23.jpg" alt="nihari" />
+            <div class="card-info">
+              <h4>pani puri</h4>
+              <p>fast food • 20–30 min</p>
+              <span class="offer">Up to 25% off</span>
+            </div>
+          </div>
+          <div class="restaurant-card">
+            <img src="picture/24.jpg" alt="qeema" />
+            <div class="card-info">
+              <h4>coffee costa </h4>
+              <p>costa • 40–50 min</p>
+              <span class="offer">cappiccinu</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Deals -->
+        <div class="daily-deals">
+          <h2>Your daily deals</h2>
+          <div class="deal-cards">
+            <div class="deal-card">
+              <img src="picture/25.jpg" />
+              <div class="card-info">
+                <h4>chicken rolls</h4>
+                <p>mini• 40–50 min</p>
+                <span class="offer">New Arrival</span>
+              </div>
+
+            </div>
+            <div class="deal-card">
+              <img src="picture/26.jpg" />
+              <div class="deal-info">Deal for Rs.649</div> 
+              <h4>gulab jamun</h4>
+            </div>
+            <div class="deal-card">
+              <img src="picture/27.jpg" />
+              <div class="deal-info">Deal for Rs.999</div>
+              <h4>hotpot</h4>
+            </div>
+          </div>
+        </div><!-- Content -->
+      <section class="content">
+        <h2 class="section-title">New on foodpanda</h2>
+        <div class="restaurant-grid">
+          <div class="restaurant-card">
+            <img src="picture/coffee.jpg" alt="coffee" />
+            <div class="card-info">
+              <h4>coffe</h4>
+              <p>cold coffee 25–35 min</p>
+              <span class="offer">Up to 10% off</span>
+            </div>
+          </div>
+          <div class="restaurant-card">
+            <img src="picture/28.jpg" alt="biryani" />
+            <div class="card-info">
+              <h4>shawarma</h4>
+              <p>fast food • 30–40 min</p>
+              <span class="offer">Deal for Rs. 349</span>
+            </div>
+          </div>
+          <div class="restaurant-card">
+            <img src="picture/29.jpg" alt="waffle" />
+            <div class="card-info">
+              <h4>waffle</h4>
+              <p>begian• 20–30 min</p>
+              <span class="offer">Up to 25% off</span>
+            </div>
+          </div>
+          <div class="restaurant-card">
+            <img src="picture/30.jpg"qeema" />
+            <div class="card-info">
+              <h4>cake</h4>
+              <p>pink forest • 40–50 min</p>
+              <span class="offer">demanding</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Deals -->
+        <div class="daily-deals">
+          <h2>Your daily deals</h2>
+          <div class="deal-cards">
+            <div class="deal-card">
+              <img src="picture/31.jpg" />
+              <div class="card-info">
+                <h4>fry fish</h4>
+                <p>desert• 40–50 min</p>
+                <span class="offer">New Arrival</span>
+              </div>
+              <div class="deal-info">Up to 30% off</div>
+            </div>
+            <div class="deal-card">
+              <img src="picture/32.jpg" />
+              <div class="deal-info">Deal for Rs.350</div> 
+              <h4>korma</h4>
+            </div>
+            <div class="deal-card">
+              <img src="picture/33.jpg" />
+              <div class="deal-info">Deal for Rs.999</div>
+              <h4>dumpling</h4>
+            </div>
+          </div>
+        </div>..
+         <!-- Content -->
+      <section class="content">
+        <h2 class="section-title">New on foodpanda</h2>
+        <div class="restaurant-grid">
+          <div class="restaurant-card">
+            <img src="picture/34.jpg" alt="chowmein" />
+            <div class="card-info">
+              <h4>sushi</h4>
+              <p>Fast Food • 25–35 min</p>
+              <span class="offer">Up to 30% off</span>
+            </div>
+          </div>
+          <div class="restaurant-card">
+            <img src="picture/35.jpg" alt="biryani" />
+            <div class="card-info">
+              <h4>green tea</h4>
+              <p>green tea • 30–40 min</p>
+              <span class="offer">Deal for Rs. 149</span>
+            </div>
+          </div>
+          <div class="restaurant-card">
+            <img src="picture/36.jpg" alt="shashlice" />
+            <div class="card-info">
+              <h4>chinese</h4>
+              <p>chinese • 20–30 min</p>
+              <span class="offer">Up to 25% off</span>
+            </div>
+          </div>
+          <div class="restaurant-card">
+            <img src="picture/37.jpg" alt="ice cream" />
+            <div class="card-info">
+              <h4>soft swirl</h4>
+              <p>ice cream • 40–50 min</p>
+              <span class="offer">New Arrival</span>
+            </div>
+          </div>
+        </div>
+
+        </div>
+      </section>
+    </main>
+  </body>
+  <!-- ===== FOOTER FOOD CATEGORY SECTION ===== -->
+  <div class="footer-section">
+    <div class="footer-columns">
+      <div class="footer-col">
+        <h3>AMERICAN FOOD DELIVERY IN ISLAMABAD</h3>
+        <p>
+          <a href="#">McDonald's</a>, <a href="#">KFC</a>,
+          <a href="#">OPTP - Jinnah Super</a>, <a href="#">Subway</a>,
+          <a href="#">Cinnabon - Centaurus</a>,
+          <a href="#">American Steak House</a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <h3>PIZZA DELIVERY IN ISLAMABAD</h3>
+        <p>
+          <a href="#">Pizza Hut - Islamabad</a>,
+          <a href="#">New Yorker Pizza</a>,
+          <a href="#">14th Street Pizza Co.</a>, <a href="#">Domino’s Pizza</a>,
+          <a href="#">Tomatino Pizza Fiesta</a>,
+          <a href="#">Round House Pizza</a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <h3>PAKISTANI FOOD DELIVERY IN ISLAMABAD</h3>
+        <p>
+          <a href="#">Chattha's</a>,
+          <a href="#">Gulshan Roll Inn & Fried Chicken</a>,
+          <a href="#">Desi Bites</a>, <a href="#">Erum's Kitchen</a>,
+          <a href="#">Cheema & Chattha</a>, <a href="#">Spicy Neandoos</a>
+        </p>
+      </div>
+      <div class="footer-col">
+        <h3>BURGER DELIVERY IN ISLAMABAD</h3>
+        <p>
+          <a href="#">Char Grill Central</a>,
+          <a href="#">Kins Crunchy Chicken</a>,
+          <a href="#">The Burger Company</a>,
+          <a href="#">5 Star Pizza & Burger Hut</a>, <a href="#">Burger Oye</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#">Bulgaria</a> | <a href="#">Romania</a> |
+      <a href="#">Hong Kong</a> | <a href="#">Bangladesh</a> |
+      <a href="#">Singapore</a> | <a href="#">Malaysia</a> |
+      <a href="#">Philippines</a> | <a href="#">Thailand</a> |
+      <a href="#">Taiwan</a>
+    </div>
+  </div>
+  <!-- ===== FINAL FOOTER LINKS SECTION ===== -->
+  <footer class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <div class="footer-logo">© foodpanda</div>
+      <div class="footer-link-columns">
+        <div class="footer-link-col">
+          <a href="#">Press</a>
+          <a href="#">pandapay Terms and Conditions</a>
+          <a href="#">Security</a>
+          <a href="#">Careers</a>
+          <a href="#">Cashback Terms and Conditions</a>
+          <a href="#">Partner with Us</a>
+          <a href="#">All cities</a>
+          <a href="#">pandapro - Monthly Subscription Programme</a>
+          <a href="#">Ramzan deals</a>
+          <a href="#">Areas delivered in Lahore</a>
+        </div>
+
+        <div class="footer-link-col">
+          <a href="#">Help Center</a>
+          <a href="#">Terms and Conditions</a>
+          <a href="#">Download foodpanda Apps</a>
+          <a href="#">Suggest a Restaurant</a>
+          <a href="#">All cuisines</a>
+          <a href="#">pandago - Request a Rider</a>
+          <a href="#">Update on COVID-19 in Pakistan</a>
+          <a href="#">foodpanda Home Chef</a>
+          <a href="#">Areas delivered in Karachi</a>
+          <a href="#">Areas delivered in Islamabad</a>
+        </div>
+
+        <div class="footer-link-col">
+          <a href="#">Refunds with pandapay</a>
+          <a href="#">Privacy policy</a>
+          <a href="#">Human rights policy</a>
+          <a href="#">Corporate Customer</a>
+          <a href="#">foodpanda Magazine</a>
+          <a href="#">foodpanda Vouchers & Coupons</a>
+          <a href="#">pandamart Grocery Delivery</a>
+          <a href="#">Become an Affiliate</a>
+          <a href="#">Areas delivered in Gujranwala</a>
+          <a href="#">Areas delivered in Peshawar</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SHOW MORE / SHOW LESS BUTTON ===== -->
+  <div style="text-align: center; margin: 30px 0">
+    <button
+      id="toggleFooterBtn"
+      style="
+        background-color: #ff2b85;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+      "
+    >
+      Show Less
+    </button>
+  </div>
+</html>
